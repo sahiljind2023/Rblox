@@ -1,0 +1,127 @@
+{
+  "source": "stickman.mp4",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "duration_s": 80.141
+  },
+  "pacing": {
+    "shot_count": 15,
+    "cut_count": 14,
+    "avg_shot_s": 5.33,
+    "cuts_per_min": 10.5,
+    "cut_timestamps_s": [
+      7.833,
+      17.833,
+      30.333,
+      34.233,
+      36.733,
+      39.133,
+      41.833,
+      50.033,
+      53.533,
+      59.333,
+      62.233,
+      64.133,
+      72.633,
+      76.1
+    ]
+  },
+  "visuals": {
+    "palette": [
+      {
+        "hex": "#141b22",
+        "rgb": [
+          20,
+          27,
+          34
+        ],
+        "pct": 31.5
+      },
+      {
+        "hex": "#090a0e",
+        "rgb": [
+          9,
+          10,
+          14
+        ],
+        "pct": 28.5
+      },
+      {
+        "hex": "#1f3136",
+        "rgb": [
+          31,
+          49,
+          54
+        ],
+        "pct": 20.3
+      },
+      {
+        "hex": "#3b4c51",
+        "rgb": [
+          59,
+          76,
+          81
+        ],
+        "pct": 8.7
+      },
+      {
+        "hex": "#471918",
+        "rgb": [
+          71,
+          25,
+          24
+        ],
+        "pct": 5.0
+      },
+      {
+        "hex": "#2d718a",
+        "rgb": [
+          45,
+          113,
+          138
+        ],
+        "pct": 2.3
+      },
+      {
+        "hex": "#8d9692",
+        "rgb": [
+          141,
+          150,
+          146
+        ],
+        "pct": 2.1
+      },
+      {
+        "hex": "#e2c7b3",
+        "rgb": [
+          226,
+          199,
+          179
+        ],
+        "pct": 1.5
+      }
+    ],
+    "avg_brightness": 0.144,
+    "avg_contrast": 0.122,
+    "avg_saturation": 0.451,
+    "avg_warmth": -0.046,
+    "mean_motion": 8.12,
+    "p95_motion": 25.59
+  },
+  "audio": {
+    "lufs": -14.1,
+    "lra": 6.6,
+    "bpm": 95.7,
+    "pitch_median_hz": 109.4,
+    "pitch_p10_hz": 65.4,
+    "pitch_p90_hz": 178.7,
+    "pitch_range_st": 17.4,
+    "word_count": 78,
+    "wpm": 156.1,
+    "pauses_gt_250ms": 3,
+    "hook_3s": "I just wanted",
+    "transcript_preview": "I just wanted you to cry, you know, to my love! But now, I've continued to point out why I didn't say the same thing I'm justsayin in my life. Why? How would you like me to take me out, even if I wanted your baby? It's a personal service is planted every year. I see and I think this is really important when I find love that my brother comes in to take me all the time."
+  }
+}

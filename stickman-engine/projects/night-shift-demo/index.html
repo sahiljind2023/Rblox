@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "NotoSans";
+        src: url("assets/NotoSans.ttf") format("truetype");
+        font-weight: 100 900;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "NotoDeva";
+        src: url("assets/NotoSansDevanagari.ttf") format("truetype");
+        font-weight: 100 900;
+        font-display: block;
+      }
+      :root {
+        --void: #090a0e;
+        --slate: #141b22;
+        --teal-wall: #1f3136;
+        --corridor: #3b4c51;
+        --crimson: #dc2626;
+        --orange-punch: #ef5323;
+        --scrubs: #2d718a;
+        --skin: #e2c7b3;
+        --steel: #8d9692;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: var(--void);
+        font-family: "NotoSans", "NotoDeva", sans-serif;
+      }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--void); }
+      .clip { position: absolute; inset: 0; }
+      .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+      svg { display: block; width: 1080px; height: 1920px; }
+
+      /* Subtle CRT scanline texture for CCTV inset */
+      .scanlines {
+        position: absolute; inset: 0; pointer-events: none;
+        background: repeating-linear-gradient(
+          to bottom,
+          rgba(0,0,0,0.0) 0px,
+          rgba(0,0,0,0.0) 4px,
+          rgba(0,0,0,0.28) 5px,
+          rgba(0,0,0,0.28) 6px
+        );
+      }
+
+      /* Horror captions (lower third, crisp dark pill) */
+      #captions {
+        position: absolute; left: 72px; right: 72px; bottom: 185px;
+        display: flex; justify-content: center; align-items: center;
+        pointer-events: none; z-index: 20;
+      }
+      .cap {
+        position: absolute; opacity: 0;
+        text-align: center; color: #f8fafc;
+        font-size: 54px; font-weight: 800; line-height: 1.18;
+        text-shadow: 0 4px 18px rgba(0,0,0,0.95), 0 0 8px rgba(9,10,14,1);
+        padding: 12px 26px; border-radius: 14px;
+        background: rgba(9, 10, 14, 0.62);
+        border: 2px solid rgba(141,150,146,0.22);
+      }
+
+      /* Red danger vignette overlay */
+      #crimson-wash {
+        position: absolute; inset: 0; pointer-events: none; z-index: 12;
+        background: radial-gradient(circle at 50% 42%, rgba(220,38,38,0.12), rgba(71,25,24,0.72));
+        opacity: 0;
+      }
+      #vignette {
+        position: absolute; inset: 0; pointer-events: none; z-index: 15;
+        background: radial-gradient(ellipse at 50% 46%, transparent 44%, rgba(9,10,14,0.72) 100%);
+      }
+      #flicker-black {
+        position: absolute; inset: 0; pointer-events: none; z-index: 18;
+        background: #090a0e; opacity: 0;
+      }
+
+      /* End Card matching stickman.mp4 (74.8s) */
+      #scene-end {
+        background: #06070a; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; padding: 90px;
+        text-align: center; gap: 26px;
+      }
+      #end-setup {
+        color: #f1f5f9; font-size: 56px; font-weight: 700; line-height: 1.28;
+      }
+      #end-punch {
+        color: var(--orange-punch); font-size: 64px; font-weight: 900; line-height: 1.22;
+        text-shadow: 0 0 28px rgba(239,83,35,0.45);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="13.92" data-width="1080" data-height="1920">
+      <audio id="soundtrack" src="assets/audio.mp3" data-start="0" data-duration="13.92" data-track-index="1"></audio>
+
+      <div id="stage" class="clip" data-start="0" data-duration="13.92" data-track-index="0">
+
+        <!-- SCENE 1: Exterior Night Hospital + Moon + Red Neon Sign + Hero -->
+        <div class="scene" id="scene-ext" style="background: linear-gradient(180deg,#090a0e 0%,#141b22 65%,#0d1216 100%);">
+          <svg viewBox="0 0 1080 1920">
+            <!-- Glowing Full Moon & Dark Clouds -->
+            <circle cx="840" cy="240" r="92" fill="#e2e8f0" opacity="0.22" />
+            <circle cx="840" cy="240" r="64" fill="#cbd5e1" />
+            <ellipse cx="640" cy="285" rx="190" ry="38" fill="#1b242c" opacity="0.85" />
+            <ellipse cx="900" cy="310" rx="140" ry="30" fill="#141b22" opacity="0.9" />
+            <!-- Hospital Building Silhouette -->
+            <rect x="130" y="640" width="820" height="1040" rx="6" fill="#232c33" stroke="#090a0e" stroke-width="8" />
+            <!-- Roof Neon Sign -->
+            <rect x="270" y="520" width="540" height="90" rx="12" fill="#12161b" stroke="#090a0e" stroke-width="6" />
+            <text x="540" y="582" text-anchor="middle" fill="#ef4444" font-size="48" font-weight="900" letter-spacing="4" style="filter: drop-shadow(0 0 14px rgba(239,68,68,0.8));">+ HOSPITAL +</text>
+            <!-- Windows Grid (one eerie glowing teal window!) -->
+            <g stroke="#090a0e" stroke-width="6">
+              <rect x="210" y="720" width="110" height="110" fill="#141b22"/><rect x="370" y="720" width="110" height="110" fill="#141b22"/><rect x="530" y="720" width="110" height="110" fill="#141b22"/><rect x="690" y="720" width="110" height="110" fill="#141b22"/>
+              <rect x="210" y="880" width="110" height="110" fill="#141b22"/><rect x="370" y="880" width="110" height="110" fill="#141b22"/>
+              <rect id="lit-win" x="530" y="880" width="110" height="110" fill="#67e8f9" style="filter: drop-shadow(0 0 26px rgba(103,232,249,0.75));"/>
+              <rect x="690" y="880" width="110" height="110" fill="#141b22"/>
+              <rect x="210" y="1040" width="110" height="110" fill="#141b22"/><rect x="370" y="1040" width="110" height="110" fill="#141b22"/><rect x="530" y="1040" width="110" height="110" fill="#141b22"/><rect x="690" y="1040" width="110" height="110" fill="#141b22"/>
+            </g>
+            <!-- Tiny red-eyed silhouette inside lit window -->
+            <g opacity="0.92">
+              <circle cx="585" cy="924" r="18" fill="#090a0e"/>
+              <circle cx="578" cy="922" r="4" fill="#ef4444"/><circle cx="592" cy="922" r="4" fill="#ef4444"/>
+              <path d="M565 985 L574 942 L596 942 L605 985 Z" fill="#090a0e"/>
+            </g>
+            <!-- Double Entrance Doors -->
+            <rect x="415" y="1420" width="250" height="260" fill="#323d45" stroke="#090a0e" stroke-width="8"/>
+            <line x1="540" y1="1420" x2="540" y2="1680" stroke="#090a0e" stroke-width="6"/>
+            <rect x="0" y="1680" width="1080" height="240" fill="#0d1216"/>
+            <!-- Protagonist standing nervously outside -->
+            <g transform="translate(540,1260)">
+              <g id="hero-ext">
+                <rect x="-48" y="210" width="38" height="210" rx="8" fill="#18212b" stroke="#090a0e" stroke-width="7"/>
+                <rect x="10" y="210" width="38" height="210" rx="8" fill="#18212b" stroke="#090a0e" stroke-width="7"/>
+                <rect x="-64" y="42" width="128" height="184" rx="18" fill="#2d718a" stroke="#090a0e" stroke-width="7"/>
+                <path d="M-24 42 L0 86 L24 42" fill="#e2c7b3" stroke="#090a0e" stroke-width="6"/>
+                <rect x="18" y="96" width="32" height="36" rx="4" fill="#f8fafc" stroke="#090a0e" stroke-width="4"/>
+                <rect x="23" y="103" width="22" height="7" fill="#dc2626"/>
+                <rect x="-92" y="56" width="30" height="165" rx="14" fill="#e2c7b3" stroke="#090a0e" stroke-width="7"/>
+                <rect x="62" y="56" width="30" height="165" rx="14" fill="#e2c7b3" stroke="#090a0e" stroke-width="7"/>
+                <rect x="-12" y="8" width="24" height="36" fill="#e2c7b3" stroke="#090a0e" stroke-width="6"/>
+                <circle cx="0" cy="-64" r="96" fill="#e2c7b3" stroke="#090a0e" stroke-width="8"/>
+                <path d="M-100 -64 A100 100 0 0 1 100 -64 L70 -90 L44 -68 L14 -94 L-12 -68 L-44 -90 L-72 -68 Z" fill="#111318" stroke="#090a0e" stroke-width="6" stroke-linejoin="round"/>
+                <!-- Wide scared cartoon eyes -->
+                <circle cx="-34" cy="-58" r="24" fill="#ffffff" stroke="#090a0e" stroke-width="6"/>
+                <circle cx="34" cy="-58" r="24" fill="#ffffff" stroke="#090a0e" stroke-width="6"/>
+                <circle cx="-34" cy="-58" r="7" fill="#090a0e"/><circle cx="34" cy="-58" r="7" fill="#090a0e"/>
+                <path d="M-24 -8 Q-12 -18 0 -8 Q12 2 24 -8" fill="none" stroke="#090a0e" stroke-width="6" stroke-linecap="round"/>
+                <!-- Sweat Drop -->
+                <path class="sweat" d="M72 -106 Q88 -74 72 -62 Q56 -74 72 -106 Z" fill="#7dd3fc" stroke="#090a0e" stroke-width="4"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- SCENE 2: One-Point Perspective Hallway + Door Reveal + Shadow Entity -->
+        <div class="scene" id="scene-hall" style="background: #141b22;">
+          <svg viewBox="0 0 1080 1920">
+            <!-- Converging ceiling, floor & walls -->
+            <polygon points="0,0 1080,0 900,340 180,340" fill="#10171b" stroke="#090a0e" stroke-width="6"/>
+            <polygon points="0,0 180,340 180,1420 0,1920" fill="#19282c" stroke="#090a0e" stroke-width="6"/>
+            <polygon points="1080,0 900,340 900,1420 1080,1920" fill="#19282c" stroke="#090a0e" stroke-width="6"/>
+            <polygon points="180,1420 900,1420 1080,1920 0,1920" fill="#11181d" stroke="#090a0e" stroke-width="6"/>
+            <rect x="180" y="340" width="720" height="1080" fill="#23373c" stroke="#090a0e" stroke-width="6"/>
+            <!-- Tile grid lines on floor -->
+            <g stroke="#090a0e" stroke-width="4" opacity="0.55">
+              <line x1="360" y1="1420" x2="260" y2="1920"/><line x1="540" y1="1420" x2="540" y2="1920"/><line x1="720" y1="1420" x2="820" y2="1920"/>
+              <line x1="125" y1="1560" x2="955" y2="1560"/><line x1="65" y1="1730" x2="1015" y2="1730"/>
+            </g>
+            <!-- Flickering fluorescent ceiling tube -->
+            <rect id="fluor-tube" x="310" y="160" width="460" height="22" rx="11" fill="#dbeafe" style="filter: drop-shadow(0 0 28px rgba(186,230,253,0.9));"/>
+            <!-- Analog wall clock -->
+            <g transform="translate(800,520)">
+              <circle r="54" fill="#cbd5e1" stroke="#090a0e" stroke-width="6"/>
+              <line x1="0" y1="0" x2="0" y2="-34" stroke="#090a0e" stroke-width="6" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="28" y2="-8" stroke="#090a0e" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <!-- Room sign plate -->
+            <rect x="330" y="485" width="420" height="64" rx="8" fill="#182226" stroke="#090a0e" stroke-width="5"/>
+            <text x="540" y="529" text-anchor="middle" fill="#cbd5e1" font-size="30" font-weight="800" letter-spacing="3">3RD FLOOR | 309</text>
+            <!-- Dark void behind doorway -->
+            <rect x="355" y="590" width="370" height="830" fill="#06080b" stroke="#090a0e" stroke-width="6"/>
+            <!-- Swinging door leaf -->
+            <g id="hall-door">
+              <rect x="355" y="590" width="370" height="830" fill="#3b4c51" stroke="#090a0e" stroke-width="8"/>
+              <rect x="440" y="680" width="200" height="190" fill="#141b22" stroke="#090a0e" stroke-width="6"/>
+              <circle cx="688" cy="1030" r="14" fill="#cbd5e1" stroke="#090a0e" stroke-width="4"/>
+            </g>
+
+            <!-- TALL LANKY SHADOW STICKMAN ENTITY (Hidden inside doorway, steps out!) -->
+            <g transform="translate(540,980)">
+              <g id="entity-wrap" opacity="0">
+                <!-- Chromatic aberration ghost layers -->
+                <g id="entity-red" transform="translate(-8,0)" opacity="0.55">
+                  <circle cx="0" cy="-340" r="78" fill="#ff2d55"/>
+                  <rect x="-48" y="-235" width="96" height="390" fill="#ff2d55"/>
+                  <line x1="-48" y1="-220" x2="-88" y2="330" stroke="#ff2d55" stroke-width="20"/>
+                  <line x1="48" y1="-220" x2="88" y2="330" stroke="#ff2d55" stroke-width="20"/>
+                  <line x1="-30" y1="150" x2="-74" y2="540" stroke="#ff2d55" stroke-width="22"/>
+                  <line x1="30" y1="150" x2="74" y2="540" stroke="#ff2d55" stroke-width="22"/>
+                </g>
+                <g id="entity-cyan" transform="translate(8,0)" opacity="0.55">
+                  <circle cx="0" cy="-340" r="78" fill="#00e5ff"/>
+                  <rect x="-48" y="-235" width="96" height="390" fill="#00e5ff"/>
+                  <line x1="-48" y1="-220" x2="-88" y2="330" stroke="#00e5ff" stroke-width="20"/>
+                  <line x1="48" y1="-220" x2="88" y2="330" stroke="#00e5ff" stroke-width="20"/>
+                  <line x1="-30" y1="150" x2="-74" y2="540" stroke="#00e5ff" stroke-width="22"/>
+                  <line x1="30" y1="150" x2="74" y2="540" stroke="#00e5ff" stroke-width="22"/>
+                </g>
+                <!-- Main Entity Body -->
+                <line x1="-48" y1="-220" x2="-88" y2="330" stroke="#e2c7b3" stroke-width="18" stroke-linecap="round"/>
+                <line x1="48" y1="-220" x2="88" y2="330" stroke="#e2c7b3" stroke-width="18" stroke-linecap="round"/>
+                <line x1="-30" y1="145" x2="-74" y2="540" stroke="#e2c7b3" stroke-width="20" stroke-linecap="round"/>
+                <line x1="30" y1="145" x2="74" y2="540" stroke="#e2c7b3" stroke-width="20" stroke-linecap="round"/>
+                <path d="M-54 -235 L54 -235 L64 170 L32 132 L0 178 L-32 132 L-64 170 Z" fill="#181b20" stroke="#090a0e" stroke-width="7"/>
+                <rect x="-12" y="-268" width="24" height="36" fill="#cbd5e1" stroke="#090a0e" stroke-width="6"/>
+                <circle cx="0" cy="-340" r="82" fill="#cbd5e1" stroke="#090a0e" stroke-width="8"/>
+                <path d="M-85 -348 A85 85 0 0 1 85 -348 L42 -382 L0 -360 L-42 -382 Z" fill="#090a0e"/>
+                <!-- Glowing radial red horror eyes -->
+                <circle cx="-30" cy="-342" r="24" fill="#dc2626" style="filter: drop-shadow(0 0 18px #ff1744);"/>
+                <circle cx="30" cy="-342" r="24" fill="#dc2626" style="filter: drop-shadow(0 0 18px #ff1744);"/>
+                <circle cx="-30" cy="-342" r="8" fill="#fef08a"/><circle cx="30" cy="-342" r="8" fill="#fef08a"/>
+                <!-- Sharp grinning teeth -->
+                <path d="M-46 -302 Q0 -266 46 -302 Q0 -318 -46 -302 Z" fill="#090a0e"/>
+                <path d="M-38 -300 L-28 -286 L-18 -298 L-8 -284 L2 -298 L12 -284 L22 -298 L32 -286 L38 -299" fill="none" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round"/>
+              </g>
+            </g>
+
+            <!-- Hero in Foreground -->
+            <g transform="translate(540,1240)">
+              <g id="hero-hall">
+                <rect x="-46" y="190" width="36" height="190" rx="8" fill="#18212b" stroke="#090a0e" stroke-width="7"/>
+                <rect x="10" y="190" width="36" height="190" rx="8" fill="#18212b" stroke="#090a0e" stroke-width="7"/>
+                <rect x="-60" y="34" width="120" height="170" rx="18" fill="#2d718a" stroke="#090a0e" stroke-width="7"/>
+                <path d="M-22 34 L0 74 L22 34" fill="#e2c7b3" stroke="#090a0e" stroke-width="6"/>
+                <rect x="16" y="84" width="30" height="34" rx="4" fill="#f8fafc" stroke="#090a0e" stroke-width="4"/>
+                <rect x="21" y="91" width="20" height="7" fill="#dc2626"/>
+                <rect x="-86" y="48" width="28" height="150" rx="14" fill="#e2c7b3" stroke="#090a0e" stroke-width="7"/>
+                <rect x="58" y="48" width="28" height="150" rx="14" fill="#e2c7b3" stroke="#090a0e" stroke-width="7"/>
+                <circle cx="0" cy="-62" r="90" fill="#e2c7b3" stroke="#090a0e" stroke-width="8"/>
+                <path d="M-94 -62 A94 94 0 0 1 94 -62 L62 -86 L36 -64 L10 -88 L-16 -64 L-44 -86 L-68 -64 Z" fill="#111318" stroke="#090a0e" stroke-width="6" stroke-linejoin="round"/>
+                <circle cx="-30" cy="-58" r="22" fill="#ffffff" stroke="#090a0e" stroke-width="6"/>
+                <circle cx="30" cy="-58" r="22" fill="#ffffff" stroke="#090a0e" stroke-width="6"/>
+                <circle cx="-30" cy="-58" r="6" fill="#090a0e"/><circle cx="30" cy="-58" r="6" fill="#090a0e"/>
+                <ellipse id="hero-mouth-hall" cx="0" cy="-6" rx="18" ry="8" fill="#471918" stroke="#090a0e" stroke-width="5"/>
+                <path class="sweat" d="M66 -102 Q82 -70 66 -58 Q50 -70 66 -102 Z" fill="#7dd3fc" stroke="#090a0e" stroke-width="4"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- SCENE 3: CCTV Scanline Split-Screen Twist (Exact signature motif!) -->
+        <div class="scene" id="scene-cctv" style="background: #090a0e;">
+          <!-- Top Green CCTV Monitor Inset -->
+          <div style="position:absolute; left:64px; top:160px; width:952px; height:780px; border-radius:20px; border:10px solid #1e293b; overflow:hidden; background:#14362e; box-shadow:0 0 40px rgba(16,185,129,0.22);">
+            <svg viewBox="0 0 952 780" style="width:952px;height:780px;">
+              <rect width="952" height="780" fill="#1a4337"/>
+              <rect x="310" y="130" width="332" height="650" fill="#2c5e50" stroke="#0b241d" stroke-width="6"/>
+              <rect x="380" y="210" width="192" height="160" fill="#0f2b24" stroke="#0b241d" stroke-width="5"/>
+              <text x="44" y="64" fill="#86efac" font-size="34" font-weight="800" letter-spacing="2">CAM 03 - 3RD FLOOR</text>
+              <circle id="rec-dot" cx="822" cy="52" r="12" fill="#ef4444"/>
+              <text x="846" y="64" fill="#ef4444" font-size="30" font-weight="900">REC</text>
+              <text x="44" y="738" fill="#86efac" font-size="30" font-weight="700">02:04:17 AM</text>
+              <!-- Tiny creepy entity silhouette peeking in CCTV -->
+              <g id="cctv-entity" transform="translate(560,440)" opacity="0">
+                <rect x="-26" y="-85" width="52" height="260" fill="#091512"/>
+                <circle cx="0" cy="-120" r="38" fill="#94a3b8"/>
+                <circle cx="-13" cy="-122" r="9" fill="#ef4444"/><circle cx="13" cy="-122" r="9" fill="#ef4444"/>
+              </g>
+              <!-- Hero sitting at desk in CCTV monitor -->
+              <g transform="translate(260,480)">
+                <rect x="-110" y="110" width="220" height="24" fill="#64748b" stroke="#0b241d" stroke-width="5"/>
+                <rect x="-44" y="18" width="88" height="94" rx="12" fill="#2d718a" stroke="#0b241d" stroke-width="5"/>
+                <circle cx="0" cy="-42" r="56" fill="#9ad1c0" stroke="#0b241d" stroke-width="5"/>
+                <path d="M-59 -42 A59 59 0 0 1 59 -42 L40 -58 L20 -44 L0 -60 L-20 -44 L-40 -58 Z" fill="#0b241d" stroke="#0b241d" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="-18" cy="-40" r="12" fill="#ecfdf5" stroke="#0b241d" stroke-width="4"/>
+                <circle cx="18" cy="-40" r="12" fill="#ecfdf5" stroke="#0b241d" stroke-width="4"/>
+                <circle cx="-18" cy="-40" r="4" fill="#0b241d"/><circle cx="18" cy="-40" r="4" fill="#0b241d"/>
+              </g>
+            </svg>
+            <div class="scanlines"></div>
+          </div>
+
+          <!-- Bottom Shocked Hero Close-Up -->
+          <svg viewBox="0 0 1080 1920" style="position:absolute;inset:0;pointer-events:none;">
+            <g transform="translate(540,1360) scale(1.48)">
+              <rect x="-94" y="56" width="30" height="210" rx="14" fill="#e2c7b3" stroke="#090a0e" stroke-width="7"/>
+              <rect x="64" y="56" width="30" height="210" rx="14" fill="#e2c7b3" stroke="#090a0e" stroke-width="7"/>
+              <rect x="-66" y="42" width="132" height="240" rx="18" fill="#2d718a" stroke="#090a0e" stroke-width="7"/>
+              <path d="M-24 42 L0 86 L24 42" fill="#e2c7b3" stroke="#090a0e" stroke-width="6"/>
+              <rect x="18" y="96" width="32" height="36" rx="4" fill="#f8fafc" stroke="#090a0e" stroke-width="4"/>
+              <rect x="23" y="103" width="22" height="7" fill="#dc2626"/>
+              <circle cx="0" cy="-64" r="96" fill="#e2c7b3" stroke="#090a0e" stroke-width="8"/>
+              <path d="M-100 -64 A100 100 0 0 1 100 -64 L70 -90 L44 -68 L14 -94 L-12 -68 L-44 -90 L-72 -68 Z" fill="#111318" stroke="#090a0e" stroke-width="6" stroke-linejoin="round"/>
+              <circle cx="-34" cy="-58" r="26" fill="#ffffff" stroke="#090a0e" stroke-width="6"/>
+              <circle cx="34" cy="-58" r="26" fill="#ffffff" stroke="#090a0e" stroke-width="6"/>
+              <circle cx="-34" cy="-58" r="6" fill="#090a0e"/><circle cx="34" cy="-58" r="6" fill="#090a0e"/>
+              <!-- Gaping O scream mouth -->
+              <ellipse cx="0" cy="-4" rx="28" ry="34" fill="#471918" stroke="#090a0e" stroke-width="6"/>
+              <path class="sweat" d="M72 -106 Q88 -74 72 -62 Q56 -74 72 -106 Z" fill="#7dd3fc" stroke="#090a0e" stroke-width="4"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- SCENE 4: Stark Black End Card with White Setup + Crimson/Orange Punchline -->
+        <div class="scene" id="scene-end">
+          <div id="end-setup">Before your next night shift...</div>
+          <div id="end-punch">check the CCTV first.</div>
+        </div>
+      </div>
+
+      <div id="crimson-wash"></div>
+      <div id="vignette"></div>
+      <div id="flicker-black"></div>
+      <div id="captions"><div class="cap" id="cap-0">Never take the night</div><div class="cap" id="cap-1">shift on the third</div><div class="cap" id="cap-2">floor. At 2 .04</div><div class="cap" id="cap-3">AM, Room 309 opened</div><div class="cap" id="cap-4">on its own, and</div><div class="cap" id="cap-5">the CCTV showed something</div><div class="cap" id="cap-6">tall waiting right behind</div><div class="cap" id="cap-7">me.</div></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const caps = [{"start": 0.0, "end": 1.04, "text": "Never take the night"}, {"start": 1.04, "end": 1.94, "text": "shift on the third"}, {"start": 1.94, "end": 4.22, "text": "floor. At 2 .04"}, {"start": 4.22, "end": 6.08, "text": "AM, Room 309 opened"}, {"start": 6.08, "end": 7.2, "text": "on its own, and"}, {"start": 7.2, "end": 8.6, "text": "the CCTV showed something"}, {"start": 8.6, "end": 9.76, "text": "tall waiting right behind"}, {"start": 9.76, "end": 10.11, "text": "me."}];
+      const tl = gsap.timeline({ paused: true });
+
+      // Scene 1: Exterior establishing shot (0 -> 2.23)
+      tl.set("#scene-ext", { opacity: 1 }, 0);
+      tl.fromTo("#hero-ext", { y: 24 }, { y: 0, duration: 2.23, ease: "power1.out" }, 0);
+      tl.to("#scene-ext", { opacity: 0, duration: 0.16 }, 2.23);
+
+      // Scene 2: Hallway entry -> fluorescent flicker -> door swings -> entity steps out!
+      tl.to("#scene-hall", { opacity: 1, duration: 0.16 }, 2.23);
+      tl.fromTo("#hero-hall", { scale: 0.94, svgOrigin: "0 190" }, { scale: 1.04, svgOrigin: "0 190", duration: 3.62, ease: "power1.inOut" }, 2.23);
+      // Fluorescent light flicker
+      [0.3, 0.45, 0.62, 1.35, 1.48].forEach((off) => {
+        const ft = 2.23 + off;
+        tl.to("#flicker-black", { opacity: 0.65, duration: 0.05 }, ft);
+        tl.to("#flicker-black", { opacity: 0, duration: 0.07 }, ft + 0.05);
+      });
+      // Door swings open & tall shadow entity reveals with chromatic glitch + crimson wash!
+      tl.to("#hall-door", { scaleX: 0.14, svgOrigin: "355 980", duration: 0.6, ease: "power2.inOut" }, 5.35);
+      tl.to("#entity-wrap", { opacity: 1, scale: 1.08, svgOrigin: "0 0", duration: 0.35, ease: "back.out(1.4)" }, 5.85);
+      tl.to("#crimson-wash", { opacity: 0.95, duration: 0.4, ease: "power2.out" }, 5.85);
+      tl.to("#hero-mouth-hall", { attr: { ry: 28, rx: 22 }, duration: 0.2 }, 5.85);
+      // Chromatic aberration jitter
+      for (let g = 0; g < 6; g++) {
+        const gt = 5.85 + g * 0.16;
+        tl.to("#entity-red", { x: g % 2 === 0 ? -16 : -6, duration: 0.08 }, gt);
+        tl.to("#entity-cyan", { x: g % 2 === 0 ? 16 : 6, duration: 0.08 }, gt);
+      }
+      tl.to("#scene-hall", { opacity: 0, duration: 0.14 }, 8.63);
+      tl.to("#crimson-wash", { opacity: 0, duration: 0.18 }, 8.63);
+
+      // Scene 3: CCTV Split-Screen Twist (8.63 -> 11.14)
+      tl.to("#scene-cctv", { opacity: 1, duration: 0.14 }, 8.63);
+      tl.to("#cctv-entity", { opacity: 1, duration: 0.45 }, 9.08);
+      for (let b = 0; b < 5; b++) {
+        const bt = 8.63 + b * 0.55;
+        tl.to("#rec-dot", { opacity: b % 2 === 0 ? 0.15 : 1, duration: 0.2 }, bt);
+      }
+      tl.to("#scene-cctv", { opacity: 0, duration: 0.2 }, 11.14);
+
+      // Scene 4: Stark End Card (11.14 -> 13.92)
+      tl.to("#scene-end", { opacity: 1, duration: 0.25 }, 11.14);
+      tl.fromTo("#end-setup", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 11.29);
+      tl.fromTo("#end-punch", { opacity: 0, y: 20, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.48, ease: "back.out(1.5)" }, 11.79);
+
+      // Subtle animated sweat drops across scenes
+      tl.to(".sweat", { y: 18, opacity: 0.85, duration: 0.85, repeat: Math.max(1, Math.floor(13.92 / 0.85)), yoyo: true, ease: "sine.inOut" }, 0);
+
+      // Synced Whisper Captions
+      caps.forEach((c, idx) => {
+        const sel = `#cap-${idx}`;
+        tl.fromTo(sel, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12 }, c.start);
+        tl.to(sel, { opacity: 0, y: -8, duration: 0.1 }, Math.max(c.start + 0.2, c.end - 0.1));
+      });
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
