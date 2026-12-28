@@ -1,9 +1,10 @@
 # Temporary render / Whisper / HyperFrames artifacts
 projects/*/.hyperframes/
-projects/*/snapshots/
+projects/*/snapshots*/
 projects/*/whisper/
 projects/*/assets/voice-raw.*
 projects/*/assets/drone.wav
+projects/*/assets/sfx/
 projects/*/.out.hf-transaction-*
 projects/*/work-*
 __pycache__/
